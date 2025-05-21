@@ -1,0 +1,191 @@
+import React from 'react';
+import Swal from 'sweetalert2';
+
+const AddRoomMate = () => {
+    const handleRoommateAdd = e => {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const newRoommate = Object.fromEntries(formData.entries());
+        console.log(newRoommate);
+
+        fetch('http://localhost:3000/roommates', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json',
+            },
+            body: JSON.stringify(newRoommate),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.insertedId) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Roommate has been added',
+                        showConfirmButton: false,
+                        timer: 1500,
+                    });
+                }
+            });
+    }
+
+    return (
+        <div className="mt-12">
+            <div className="mx-auto text-center mb-12 w-2/3 ">
+                <h3 className="text-3xl font-bold">
+                    Need a Roommate? Let's Get You Listed!
+                </h3>
+                <p>
+                    Add your details and publish your post in seconds. Finding a
+                    roommate has never been this easy!
+                </p>
+            </div>
+            <div>
+                <form onSubmit={handleRoommateAdd}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {/* Title */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Title
+                            </label>
+                            <input
+                                type="text"
+                                name="title"
+                                className="input w-full"
+                                placeholder="e.g., Looking for a roommate in NYC"
+                            />
+                        </fieldset>
+
+                        {/* Location */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Location
+                            </label>
+                            <input
+                                type="text"
+                                name="location"
+                                className="input w-full"
+                                placeholder="Enter city or area"
+                            />
+                        </fieldset>
+
+                        {/* Rent Amount */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Rent Amount
+                            </label>
+                            <input
+                                type="number"
+                                name="rent"
+                                className="input w-full"
+                                placeholder="Enter monthly rent in BDT"
+                            />
+                        </fieldset>
+
+                        {/* Room Type */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Room Type
+                            </label>
+                            <input
+                                type="text"
+                                name="roomType"
+                                className="input w-full"
+                                placeholder="e.g., Single, Shared"
+                            />
+                        </fieldset>
+
+                        {/* Lifestyle Preferences */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Lifestyle Preferences
+                            </label>
+                            <input
+                                type="text"
+                                name="preferences"
+                                className="input w-full"
+                                placeholder="e.g., No Smoking, Pet Friendly"
+                            />
+                        </fieldset>
+
+                        {/* Description */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 ">
+                            <label className="label text-black font-medium">
+                                Description
+                            </label>
+                            <textarea
+                                name="description"
+                                className="textarea w-full"
+                                placeholder="Describe the room and preferences..."></textarea>
+                        </fieldset>
+
+                        {/* Contact Info */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Contact Info
+                            </label>
+                            <input
+                                type="text"
+                                name="contact"
+                                className="input w-full"
+                                placeholder="Phone or social link"
+                            />
+                        </fieldset>
+
+                        {/* Availability */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                Availability
+                            </label>
+                            <select
+                                name="availability"
+                                className="select w-full">
+                                <option value="available">Available</option>
+                                <option value="not-available">
+                                    Not Available
+                                </option>
+                            </select>
+                        </fieldset>
+
+                        {/* User Email (Read Only) */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                User Email
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                className="input w-full"
+                                readOnly
+                                defaultValue="user@example.com"
+                            />
+                        </fieldset>
+
+                        {/* User Name (Read Only) */}
+                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
+                            <label className="label text-black font-medium">
+                                User Name
+                            </label>
+                            <input
+                                type="text"
+                                name="userName"
+                                className="input w-full"
+                                readOnly
+                                defaultValue="John Doe"
+                            />
+                        </fieldset>
+                    </div>
+
+                    <input
+                        type="submit"
+                        className="w-full btn mt-5"
+                        value="Add Roommate"
+                    />
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default AddRoomMate;
