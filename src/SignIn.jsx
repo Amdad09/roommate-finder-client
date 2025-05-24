@@ -2,7 +2,9 @@ import React, { use } from 'react';
 import { AuthContext } from './contexts/AuthContext';
 
 const SignIn = () => {
+    
     const { signInUser } = use(AuthContext);
+
     const handleSignIn = (e) => {
         e.preventDefault();
         const email = e.target.email.value;

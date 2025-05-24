@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { use } from 'react';
 import Swal from 'sweetalert2';
+import { AuthContext } from './contexts/AuthContext';
 
 const AddRoomMate = () => {
+    const { user } = use(AuthContext);
+
     const handleRoommateAdd = e => {
         e.preventDefault();
         const form = e.target;
@@ -158,7 +161,7 @@ const AddRoomMate = () => {
                                 name="email"
                                 className="input w-full"
                                 readOnly
-                                defaultValue="user@example.com"
+                                defaultValue={user?.email}
                             />
                         </fieldset>
 
@@ -172,7 +175,7 @@ const AddRoomMate = () => {
                                 name="userName"
                                 className="input w-full"
                                 readOnly
-                                defaultValue="John Doe"
+                                defaultValue="Hasan Mahmud"
                             />
                         </fieldset>
                     </div>

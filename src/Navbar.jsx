@@ -1,22 +1,43 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
-import './Navbar.css'
+import './Navbar.css';
+import { AuthContext } from './contexts/AuthContext';
 
 const Navbar = () => {
+    const { user, signOutUser } = use(AuthContext);
+    console.log(user);
+
+    const handleSignOut = () => {
+        signOutUser()
+            .then(() => {
+                console.log('Sign out success');
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    };
 
     const links = (
         <div className="text-gray-300 bg-purple-700 rounded lg:bg-transparent lg:text-purple-700 lg:p-0 dark:text-gray-300 flex">
             <li>
                 <NavLink to="/">Home</NavLink>
             </li>
+
             <li>
-                <NavLink to="/addRoommate">Add to Find Roommate</NavLink>
+                <NavLink
+                    to={user ? '/addRoommate' : '/signIn?from=addToRoommate'}>
+                    Add to Find Roommate
+                </NavLink>
             </li>
+
             <li>
                 <NavLink to="/browseListing">Browse Listing</NavLink>
             </li>
+
             <li>
-                <NavLink to="/myBooking">My Listings</NavLink>
+                <NavLink to={user ? '/myListing' : '/signIn?from==myListing'}>
+                    My Listings
+                </NavLink>
             </li>
         </div>
     );
@@ -60,15 +81,38 @@ const Navbar = () => {
                     <ul className="menu menu-horizontal px-1">{links}</ul>
                 </div>
 
-                <div className="navbar-end">
-                    <Link
+                <div className="navbar-end ">
+                    {user ? (
+                        <Link
+                            to="/signIn"
+                            onClick={handleSignOut}
+                            className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
+                            Sign Out
+                        </Link>
+                    ) : (
+                        <div>
+                            (
+                            <Link
+                                to="/signUp"
+                                className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
+                                Sign Up
+                            </Link>
+                            <Link
+                                to="/signIn"
+                                className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
+                                Sign In
+                            </Link>
+                            )
+                        </div>
+                    )}
+                    {/* <Link
                         to="/signIn"
                         className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
                         Sign In
                     </Link>
                     <Link to="/signUp" className="btn">
                         Sign Up
-                    </Link>
+                    </Link> */}
                 </div>
             </div>
         </div>
