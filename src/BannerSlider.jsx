@@ -4,7 +4,7 @@ import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 
 const NextArrow = ({ onClick }) => (
     <div
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer text-white bg-black/50 p-2 rounded-full hover:bg-black"
+        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer text-violet-600 bg-black/50 p-2 rounded-full hover:bg-black"
         onClick={onClick}>
         <FaArrowRight size={20} />
     </div>
@@ -12,7 +12,7 @@ const NextArrow = ({ onClick }) => (
 
 const PrevArrow = ({ onClick }) => (
     <div
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer text-white bg-black/50 p-2 rounded-full hover:bg-black"
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer text-violet-600 bg-black/50 p-2 rounded-full hover:bg-black"
         onClick={onClick}>
         <FaArrowLeft size={20} />
     </div>

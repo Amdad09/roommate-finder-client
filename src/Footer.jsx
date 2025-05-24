@@ -144,7 +144,7 @@ const Footer = () => {
                         class="flex items-center justify-center mb-5 text-2xl font-semibold text-gray-900 dark:text-white">
                         <img
                             src="logo-removebg-preview.png"
-                            class=" sm:h-9"
+                            class="sm:h-9"
                             alt="Roommate finder logo"
                         />
                         oxYgen

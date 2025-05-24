@@ -13,8 +13,19 @@ const Home = () => {
             <div className="w-full">
                 <BannerSlider></BannerSlider>
             </div>
-            <div className="bg-white dark:bg-gray-900">
-                <div className="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-screen-xl px-4 py-8 lg:py-24 lg:px-6">
+            <div className="bg-white dark:bg-gray-900 pb-20">
+                <div className="text-center my-12">
+                    <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
+                        Find Your Ideal Roommate
+                    </h2>
+                    <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+                        Discover verified listings tailored to your needs. From
+                        budget rooms to premium shared spaces — explore your
+                        options and connect with real people.
+                    </p>
+                </div>
+
+                <div className="space-y-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6 px-4 lg:px-6 xl:gap-10 lg:space-y-0">
                     {roommates.map((roommate) => (
                         <RoommateCard
                             key={roommate._id}
