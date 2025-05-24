@@ -7,13 +7,16 @@ import App from './App.jsx';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import MainLayout from './Layout/MainLayout.jsx';
 import Home from './Home.jsx';
-import AddRoomMate from './AddRoomMate.jsx';
+
 import RoommateCard from './RoommateCard.jsx';
 import RoommateDetails from './RoommateDetails.jsx';
 import UpdateRoommate from './UpdateRoommate.jsx';
 import SignIn from './SignIn.jsx';
 import SignUp from './SignUp.jsx';
 import AuthProvider from './contexts/AuthProvider.jsx';
+import AddRoomMate from './AddRoommate.jsx';
+import BrowseListing from './BrowseListing.jsx';
+import MyListing from './MyListing.jsx';
 const router = createBrowserRouter([
     {
         path: '/',
@@ -45,6 +48,16 @@ const router = createBrowserRouter([
                 Component: UpdateRoommate,
             },
             {
+                path: 'browseListing',
+                loader:()=>fetch('http://localhost:3000/allRoommates'),
+                Component:BrowseListing
+            },
+            {
+                path: 'myListing',
+                loader:()=>fetch('http://localhost:3000/allRoommates'),
+                Component:MyListing
+            },
+            {
                 path: 'signIn',
                 Component: SignIn,
             },
@@ -52,6 +65,7 @@ const router = createBrowserRouter([
                 path: 'signUp',
                 Component: SignUp,
             },
+            
         ],
     },
 ]);

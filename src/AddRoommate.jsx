@@ -31,12 +31,12 @@ const AddRoomMate = () => {
     }
 
     return (
-        <div className="mt-12 bg-white dark:bg-gray-900">
+        <div className="py-4 lg:py-12 px-4 lg:px-6 bg-white dark:bg-gray-900">
             <div className="mx-auto text-center mb-12 w-2/3 ">
-                <h3 className="text-3xl font-bold">
+                <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
                     Need a Roommate? Let's Get You Listed!
                 </h3>
-                <p>
+                <p className="text-gray-500 sm:text-xl dark:text-gray-400">
                     Add your details and publish your post in seconds. Finding a
                     roommate has never been this easy!
                 </p>
@@ -45,8 +45,8 @@ const AddRoomMate = () => {
                 <form onSubmit={handleRoommateAdd}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {/* Title */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Title
                             </label>
                             <input
@@ -58,8 +58,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Location */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Location
                             </label>
                             <input
@@ -71,8 +71,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Rent Amount */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Rent Amount
                             </label>
                             <input
@@ -84,8 +84,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Room Type */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Room Type
                             </label>
                             <input
@@ -97,8 +97,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Lifestyle Preferences */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Lifestyle Preferences
                             </label>
                             <input
@@ -110,8 +110,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Description */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4 ">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4 ">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Description
                             </label>
                             <textarea
@@ -121,8 +121,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Contact Info */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Contact Info
                             </label>
                             <input
@@ -134,8 +134,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* Availability */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 Availability
                             </label>
                             <select
@@ -149,8 +149,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* User Email (Read Only) */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 User Email
                             </label>
                             <input
@@ -163,8 +163,8 @@ const AddRoomMate = () => {
                         </fieldset>
 
                         {/* User Name (Read Only) */}
-                        <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-full border p-4">
-                            <label className="label text-black font-medium">
+                        <fieldset className="fieldset bg-gray-50 dark:bg-gray-800 border-violet-600 rounded-box w-full border p-4">
+                            <label className="label text-gray-900 text-base dark:text-white font-medium">
                                 User Name
                             </label>
                             <input
@@ -179,7 +179,7 @@ const AddRoomMate = () => {
 
                     <input
                         type="submit"
-                        className="w-full btn mt-5"
+                        className="bg-violet-600 hover:bg-violet-700 px-6 py-3 rounded-md font-semibold text-white transition w-full mt-6"
                         value="Add Roommate"
                     />
                 </form>

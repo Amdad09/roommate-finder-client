@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
+
 const Navbar = () => {
+
     const links = (
         <div className="text-gray-300 bg-purple-700 rounded lg:bg-transparent lg:text-purple-700 lg:p-0 dark:text-gray-300 flex">
             <li>
@@ -11,7 +13,7 @@ const Navbar = () => {
                 <NavLink to="/addRoommate">Add to Find Roommate</NavLink>
             </li>
             <li>
-                <NavLink to="/roommateCard">Browse Listing</NavLink>
+                <NavLink to="/browseListing">Browse Listing</NavLink>
             </li>
             <li>
                 <NavLink to="/myBooking">My Listings</NavLink>

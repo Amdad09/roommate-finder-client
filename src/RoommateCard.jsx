@@ -36,7 +36,7 @@ const RoommateCard = ({ roommate }) => {
     //     });
     // };
     return (
-        <div className="flex flex-col p-6 mx-auto w-auto lg:w-96 text-gray-900 bg-white border border-gray-100 rounded-lg shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
+        <div className="flex flex-col p-6 mx-auto w-full text-gray-900 bg-white border border-gray-100 rounded-lg shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
             <h2 className="text-center text-2xl font-semibold   mb-2">
                 {title}
             </h2>

@@ -81,7 +81,7 @@ const RoommateDetails = () => {
 
                 <div className="text-center mt-6">
                     <button className="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md transition duration-300">
-                        <Link to="/">Back to Home</Link>
+                        <Link to="/browseListing">Back to Listing</Link>
                     </button>
                 </div>
             </div>

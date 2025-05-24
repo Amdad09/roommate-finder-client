@@ -25,7 +25,7 @@ const Home = () => {
                     </p>
                 </div>
 
-                <div className="space-y-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6 px-4 lg:px-6 xl:gap-10 lg:space-y-0">
+                <div className="space-y-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 lg:gap-4 px-4 lg:px-6 xl:gap-10 lg:space-y-0">
                     {roommates.map((roommate) => (
                         <RoommateCard
                             key={roommate._id}
