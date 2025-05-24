@@ -37,7 +37,7 @@ const RoommateCard = ({ roommate, roommates, setRoommates }) => {
     };
     return (
         <div>
-            <div className="card shadow-xl bg-white border p-5 rounded-2xl space-y-3">
+            <div className="flex flex-col max-w-lg p-6 mx-auto text-center text-gray-900 bg-white border border-gray-100 rounded-lg shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
                 <h2 className="text-xl font-bold text-primary">{title}</h2>
                 <p className="text-gray-600">Location: {location}</p>
                 <p className="text-gray-600">Rent: ৳{rent}</p>
@@ -67,7 +67,7 @@ const RoommateCard = ({ roommate, roommates, setRoommates }) => {
                             className="btn btn-sm btn-outline mr-3">
                             Delete
                         </button>
-                        
+
                         <Link
                             to={`/updateRoommate/${_id}`}
                             className="btn btn-sm btn-outline">

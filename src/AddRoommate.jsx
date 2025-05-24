@@ -31,7 +31,7 @@ const AddRoomMate = () => {
     }
 
     return (
-        <div className="mt-12">
+        <div className="mt-12 bg-white dark:bg-gray-900">
             <div className="mx-auto text-center mb-12 w-2/3 ">
                 <h3 className="text-3xl font-bold">
                     Need a Roommate? Let's Get You Listed!
