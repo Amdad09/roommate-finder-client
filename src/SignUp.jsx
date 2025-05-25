@@ -3,7 +3,7 @@ import { AuthContext } from './contexts/AuthContext';
 import Swal from 'sweetalert2';
 
 const SignUp = () => {
-    const {createUser} = use(AuthContext)
+    const { createUser } = use(AuthContext);
     console.log(createUser)
 
     const handleSignUp = e => {

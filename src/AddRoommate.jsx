@@ -10,7 +10,7 @@ const AddRoomMate = () => {
         const form = e.target;
         const formData = new FormData(form);
         const newRoommate = Object.fromEntries(formData.entries());
-        console.log(newRoommate);
+        // console.log(newRoommate);
 
         fetch('http://localhost:3000/roommates', {
             method: 'POST',
@@ -35,7 +35,7 @@ const AddRoomMate = () => {
 
     return (
         <div className="py-4 lg:py-12 px-4 lg:px-6 bg-white dark:bg-gray-900">
-            <div className="mx-auto text-center mb-12 w-2/3 ">
+            <div className="mx-auto text-center mb-12 w-2/3">
                 <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
                     Need a Roommate? Let's Get You Listed!
                 </h3>

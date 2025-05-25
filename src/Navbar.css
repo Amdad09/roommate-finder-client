@@ -1,5 +1,6 @@
 a.active{
-    color: white;
+    color: #7C3AED;
     border-bottom: 3px solid #7C3AED;
     padding-bottom: 5px;
+    font-size: 15px;
 }

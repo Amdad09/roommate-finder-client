@@ -1,8 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="bg-white dark:bg-gray-800">
+        <footer className="bg-gray-50 dark:bg-gray-800">
             <div className="max-w-screen-xl p-4 py-6 mx-auto lg:py-16 md:p-8 lg:p-10">
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
                     <div>
@@ -139,30 +140,51 @@ const Footer = () => {
                 <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
 
                 <div className="text-center">
-                    <a
-                        href="#"
-                        className="flex items-center justify-center mb-5 text-2xl font-semibold text-gray-900 dark:text-white">
-                        <img
-                            src="logo-removebg-preview.png"
-                            className="sm:h-9"
-                            alt="Roommate finder logo"
-                        />
-                        oxYgen
-                    </a>
+                    <div className="flex justify-center items-center">
+                        <Link className="flex items-center" to="/">
+                            <img
+                                className="w-12 h-12"
+                                src="RM logo.png"
+                                alt="logo"
+                            />
+                            <h3
+                                to="/"
+                                className=" text-xl font-bold whitespace-nowrap dark:text-white">
+                                oxYgen
+                            </h3>
+                        </Link>
+                    </div>
+
                     <span className="block text-sm text-center text-gray-500 dark:text-gray-400">
                         © 2024-2025 oxYgen. All Rights Reserved. Built with{' '}
                         <a
                             href="#"
                             target="_blank"
                             className="text-purple-600 hover:underline dark:text-purple-500">
-                            Flowbite
+                            JS,
+                        </a>{' '}
+                        <a
+                            href="#"
+                            target="_blank"
+                            className="text-purple-600 hover:underline dark:text-purple-500">
+                            Tailwind CSS,
+                        </a>{' '}
+                        <a
+                            href="#"
+                            target="_blank"
+                            className="text-purple-600 hover:underline dark:text-purple-500">
+                            React,
+                        </a>{' '}
+                        <a
+                            href="#"
+                            target="_blank"
+                            className="text-purple-600 hover:underline dark:text-purple-500">
+                            Express
                         </a>{' '}
                         and{' '}
                         <a
                             href="#"
-                            className="text-purple-600 hover:underline dark:text-purple-500">
-                            Tailwind CSS
-                        </a>
+                            className="text-purple-600 hover:underline dark:text-purple-500">Firebase</a>
                         .
                     </span>
                     <ul className="flex justify-center mt-5 space-x-5">

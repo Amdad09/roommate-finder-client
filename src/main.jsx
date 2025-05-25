@@ -17,6 +17,7 @@ import AuthProvider from './contexts/AuthProvider.jsx';
 import AddRoomMate from './AddRoommate.jsx';
 import BrowseListing from './BrowseListing.jsx';
 import MyListing from './MyListing.jsx';
+import PrivateRoute from './Routes/PrivateRoute.jsx';
 const router = createBrowserRouter([
     {
         path: '/',
@@ -29,7 +30,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/addRoommate',
-                Component: AddRoomMate,
+                element: <PrivateRoute><AddRoomMate/></PrivateRoute>,
             },
             {
                 path: '/roommateCard',
@@ -39,13 +40,13 @@ const router = createBrowserRouter([
                 path: '/roommateDetails/:id',
                 loader: ({ params }) =>
                     fetch(`http://localhost:3000/roommates/${params.id}`),
-                Component: RoommateDetails,
+                element: <PrivateRoute><RoommateDetails></RoommateDetails></PrivateRoute>
             },
             {
                 path: 'updateRoommate/:id',
                 loader: ({ params }) =>
                     fetch(`http://localhost:3000/roommates/${params.id}`),
-                Component: UpdateRoommate,
+                element: <PrivateRoute><UpdateRoommate/></PrivateRoute>,
             },
             {
                 path: 'browseListing',
@@ -54,8 +55,8 @@ const router = createBrowserRouter([
             },
             {
                 path: 'myListing',
-                loader:()=>fetch('http://localhost:3000/allRoommates'),
-                Component:MyListing
+                loader:({params})=>fetch(`http://localhost:3000/userEmail/${params.email}`),
+                element:<PrivateRoute><MyListing></MyListing></PrivateRoute>
             },
             {
                 path: 'signIn',

@@ -5,7 +5,7 @@ import { AuthContext } from './contexts/AuthContext';
 
 const Navbar = () => {
     const { user, signOutUser } = use(AuthContext);
-    console.log(user);
+    // console.log(user);
 
     const handleSignOut = () => {
         signOutUser()
@@ -18,32 +18,24 @@ const Navbar = () => {
     };
 
     const links = (
-        <div className="text-gray-300 bg-purple-700 rounded lg:bg-transparent lg:text-purple-700 lg:p-0 dark:text-gray-300 flex">
+        <div className="text-gray-800 bg-purple-700 rounded lg:bg-transparent lg:p-0 dark:text-gray-300 flex font-medium">
             <li>
                 <NavLink to="/">Home</NavLink>
             </li>
-
             <li>
-                <NavLink
-                    to={user ? '/addRoommate' : '/signIn?from=addToRoommate'}>
-                    Add to Find Roommate
-                </NavLink>
+                <NavLink to="/addRoommate">Add to Find Roommate</NavLink>
             </li>
-
             <li>
                 <NavLink to="/browseListing">Browse Listing</NavLink>
             </li>
-
             <li>
-                <NavLink to={user ? '/myListing' : '/signIn?from==myListing'}>
-                    My Listings
-                </NavLink>
+                <NavLink to="/myListing">My Listings</NavLink>
             </li>
         </div>
     );
     return (
         <div className="fixed top-0 left-0 w-full z-50">
-            <div className="navbar shadow-sm bg-white border-gray-200 py-2.5 dark:bg-gray-900">
+            <div className="navbar bg-white border-gray-200 py-2.5 dark:bg-gray-900">
                 <div className="navbar-start">
                     <div className="dropdown">
                         <div
@@ -71,10 +63,18 @@ const Navbar = () => {
                             {links}
                         </ul>
                     </div>
-                    <Link
-                        to="/"
-                        className=" text-xl font-semibold whitespace-nowrap dark:text-white">
-                        oxYgen
+
+                    <Link className="flex items-center" to="/">
+                        <img
+                            className="w-12 h-12"
+                            src="RM logo.png"
+                            alt="logo"
+                        />
+                        <h3
+                            to="/"
+                            className=" text-xl font-bold whitespace-nowrap dark:text-white">
+                            oxYgen
+                        </h3>
                     </Link>
                 </div>
                 <div className="navbar-center hidden lg:flex">
@@ -83,12 +83,18 @@ const Navbar = () => {
 
                 <div className="navbar-end ">
                     {user ? (
-                        <Link
-                            to="/signIn"
-                            onClick={handleSignOut}
-                            className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
-                            Sign Out
-                        </Link>
+                        <>
+                            <p className="dark:text-white text-black">
+                                {user?.email}
+                            </p>
+
+                            <Link
+                                to="/"
+                                onClick={handleSignOut}
+                                className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
+                                Sign Out
+                            </Link>
+                        </>
                     ) : (
                         <div>
                             (
