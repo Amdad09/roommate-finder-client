@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import logo from '../src/assets/RM logo.png';
 
 const Footer = () => {
     return (
@@ -144,7 +145,7 @@ const Footer = () => {
                         <Link className="flex items-center" to="/">
                             <img
                                 className="w-12 h-12"
-                                src="RM logo.png"
+                                src={logo}
                                 alt="logo"
                             />
                             <h3

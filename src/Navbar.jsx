@@ -2,6 +2,8 @@ import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css';
 import { AuthContext } from './contexts/AuthContext';
+import ThemeToggle from './ThemeToggle';
+import logo from '../src/assets/RM logo.png'
 
 const Navbar = () => {
     const { user, signOutUser } = use(AuthContext);
@@ -67,7 +69,7 @@ const Navbar = () => {
                     <Link className="flex items-center" to="/">
                         <img
                             className="w-12 h-12"
-                            src="RM logo.png"
+                            src={logo}
                             alt="logo"
                         />
                         <h3
@@ -97,7 +99,6 @@ const Navbar = () => {
                         </>
                     ) : (
                         <div>
-                            
                             <Link
                                 to="/signUp"
                                 className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
@@ -108,17 +109,9 @@ const Navbar = () => {
                                 className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
                                 Sign In
                             </Link>
-                            
                         </div>
                     )}
-                    {/* <Link
-                        to="/signIn"
-                        className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
-                        Sign In
-                    </Link>
-                    <Link to="/signUp" className="btn">
-                        Sign Up
-                    </Link> */}
+                    <ThemeToggle/>
                 </div>
             </div>
         </div>

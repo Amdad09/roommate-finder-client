@@ -1,9 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import App from './App.jsx';
+import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import MainLayout from './Layout/MainLayout.jsx';
 import Home from './Home.jsx';
