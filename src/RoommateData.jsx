@@ -18,7 +18,7 @@ const RoommateData = ({ roommate, index }) => {
             <td>{rent}</td>
             <th>
                 <Link to={`/roommateDetails/${_id}`}>
-                    <button className="btn text-white btn-ghost bg-violet-600 btn-xs">details</button>
+                    <button className="btn text-white btn-ghost bg-violet-600 btn-xs">See More</button>
                 </Link>
             </th>
         </tr>

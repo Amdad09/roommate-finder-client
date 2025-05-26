@@ -4,7 +4,7 @@ import Swal from 'sweetalert2';
 
 const MyList = ({ roommate,roommates,setRoommates, index }) => {
     // console.log(roommate);
-    const { _id, title, location, rent } = roommate;
+    const { _id, title, location, rent, roomType } = roommate;
 
     const handleDelete = (id) => {
             Swal.fire({
@@ -47,14 +47,8 @@ const MyList = ({ roommate,roommates,setRoommates, index }) => {
             </td>
 
             <td>{location}</td>
+            <td>{roomType}</td>
             <td>{rent}</td>
-            <th>
-                <Link to={`/roommateDetails/${_id}`}>
-                    <button className="btn text-white btn-ghost bg-violet-600 btn-xs">
-                        details
-                    </button>
-                </Link>
-            </th>
 
             <th>
                 <Link to={`/updateRoommate/${_id}`}>
@@ -65,7 +59,7 @@ const MyList = ({ roommate,roommates,setRoommates, index }) => {
             </th>
             
             <th>
-                <button onClick={()=>handleDelete(_id)} className="btn text-white btn-ghost bg-violet-600 btn-xs">
+                <button onClick={()=>handleDelete(_id)} className="btn text-white btn-ghost bg-red-500 btn-xs">
                     delete
                 </button>
             </th>

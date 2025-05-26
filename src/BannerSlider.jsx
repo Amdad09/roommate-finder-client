@@ -1,6 +1,7 @@
 // components/SliderWithArrows.jsx
 import Slider from 'react-slick';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
+import { Link } from 'react-router';
 
 const NextArrow = ({ onClick }) => (
     <div
@@ -73,7 +74,8 @@ const SliderWithArrows = () => {
                                 {slide.description}
                             </p>
                             <button className="bg-violet-600 hover:bg-violet-700 px-6 py-3 rounded-md font-semibold text-white transition">
-                                Browse Listings
+                                <Link to='/browseListing'>Browse Listings</Link>
+                                
                             </button>
                         </div>
                     </div>

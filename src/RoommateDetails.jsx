@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 
 const RoommateDetails = () => {
     const roommate = useLoaderData();
-    const {title,location,rent,roomType,availability ,description,contact,email,userName } = roommate;
+    const { title, location, rent, roomType, availability, description, contact, email, userName } = roommate;
+
+    const [likes, setLikes] = useState(0);
+    const [liked, setLiked] = useState(false);
+    const handleLike = () => {
+        if (!liked) {
+            setLikes(likes + 1);
+            setLiked(true);
+        } else {
+            setLikes(likes - 1);
+            setLiked(false);
+        }
+    };
     return (
         <div className="h-10/12 flex items-center justify-center bg-gray-900 px-4 py-10">
             <div className="w-full max-w-2xl bg-gray-800 text-white rounded-lg shadow-xl p-8 space-y-6">
@@ -78,11 +90,23 @@ const RoommateDetails = () => {
                         {userName}
                     </p>
                 </div>
-
-                <div className="text-center mt-6">
-                    <button className="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md transition duration-300">
-                        <Link to="/browseListing">Back to Listing</Link>
-                    </button>
+                <div className="mt-2 lg:mt-6 flex justify-between items-center">
+                    
+                        <button
+                            onClick={handleLike}
+                            className={`px-4 py-2 rounded-md text-white font-semibold transition duration-300 ${
+                                liked
+                                    ? 'bg-pink-600 hover:bg-pink-700'
+                                    : 'bg-gray-600 hover:bg-gray-700'
+                            }`}>
+                            {liked ? '💖 Liked' : '🤍 Like'} ({likes})
+                        </button>
+                    
+                   
+                        <button className="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md transition duration-300">
+                            <Link to="/browseListing">Back to Listing</Link>
+                        </button>
+                   
                 </div>
             </div>
         </div>

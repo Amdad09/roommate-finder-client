@@ -37,7 +37,7 @@ const Navbar = () => {
         <div className="fixed top-0 left-0 w-full z-50">
             <div className="navbar bg-white border-gray-200 py-2.5 dark:bg-gray-900">
                 <div className="navbar-start">
-                    <div className="dropdown">
+                    {/* <div className="dropdown">
                         <div
                             tabIndex={0}
                             role="button"
@@ -62,7 +62,7 @@ const Navbar = () => {
                             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                             {links}
                         </ul>
-                    </div>
+                    </div> */}
 
                     <Link className="flex items-center" to="/">
                         <img
@@ -97,7 +97,7 @@ const Navbar = () => {
                         </>
                     ) : (
                         <div>
-                            (
+                            
                             <Link
                                 to="/signUp"
                                 className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
@@ -108,7 +108,7 @@ const Navbar = () => {
                                 className="btn mr-5 bg-violet-600 hover:bg-violet-700 text-white">
                                 Sign In
                             </Link>
-                            )
+                            
                         </div>
                     )}
                     {/* <Link

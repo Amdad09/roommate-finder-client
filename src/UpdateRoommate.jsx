@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { use } from 'react';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
+import { AuthContext } from './contexts/AuthContext';
 
 const UpdateRoommate = () => {
+    const {user} = use(AuthContext);
     const roommate = useLoaderData();
     const {
         _id,
@@ -185,7 +187,7 @@ const UpdateRoommate = () => {
                                 name="email"
                                 className="input w-full"
                                 readOnly
-                                defaultValue="user@example.com"
+                                defaultValue={user?.email}
                             />
                         </fieldset>
 
@@ -199,7 +201,7 @@ const UpdateRoommate = () => {
                                 name="userName"
                                 className="input w-full"
                                 readOnly
-                                defaultValue="John Doe"
+                                defaultValue={user?.displayName || 'user@gmail.com'}
                             />
                         </fieldset>
                     </div>

@@ -18,15 +18,17 @@ import AddRoomMate from './AddRoommate.jsx';
 import BrowseListing from './BrowseListing.jsx';
 import MyListing from './MyListing.jsx';
 import PrivateRoute from './Routes/PrivateRoute.jsx';
+import ErrrorPage from './ErrrorPage.jsx';
 const router = createBrowserRouter([
     {
         path: '/',
         Component: MainLayout,
+        errorElement:<ErrrorPage></ErrrorPage>,
         children: [
             {
                 index: true,
                 loader: () => fetch('http://localhost:3000/roommates'),
-                Component: Home,
+                Component: Home
             },
             {
                 path: '/addRoommate',
