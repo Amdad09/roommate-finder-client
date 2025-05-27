@@ -5,14 +5,14 @@ import { AuthContext } from './contexts/AuthContext';
 const AddRoomMate = () => {
     const { user } = use(AuthContext);
 
-    const handleRoommateAdd = e => {
+    const handleRoommateAdd = (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const newRoommate = Object.fromEntries(formData.entries());
         // console.log(newRoommate);
 
-        fetch('http://localhost:3000/roommates', {
+        fetch('https://roommate-finder-server-five.vercel.app/roommates', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',
@@ -31,7 +31,7 @@ const AddRoomMate = () => {
                     });
                 }
             });
-    }
+    };
 
     return (
         <div className="py-8 lg:py-16 bg-white dark:bg-gray-900">

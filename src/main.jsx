@@ -19,19 +19,33 @@ import MyListing from './MyListing.jsx';
 import PrivateRoute from './Routes/PrivateRoute.jsx';
 import ErrrorPage from './ErrrorPage.jsx';
 const router = createBrowserRouter([
+    // (
+    //     <div
+    //         className="flex min-h-screen justify-center items-center dark:bg-gray-900 bg-white dark:text-white
+    // ">
+    //         <span className="loading loading-dots loading-xl "></span>
+    //     </div>
+    // )
     {
         path: '/',
         Component: MainLayout,
-        errorElement:<ErrrorPage></ErrrorPage>,
+        errorElement: <ErrrorPage></ErrrorPage>,
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/roommates'),
-                Component: Home
+                loader: () =>
+                    fetch(
+                        'https://roommate-finder-server-five.vercel.app/roommates',
+                    ),
+                Component: Home,
             },
             {
                 path: '/addRoommate',
-                element: <PrivateRoute><AddRoomMate/></PrivateRoute>,
+                element: (
+                    <PrivateRoute>
+                        <AddRoomMate />
+                    </PrivateRoute>
+                ),
             },
             {
                 path: '/roommateCard',
@@ -40,24 +54,46 @@ const router = createBrowserRouter([
             {
                 path: '/roommateDetails/:id',
                 loader: ({ params }) =>
-                    fetch(`http://localhost:3000/roommates/${params.id}`),
-                element: <PrivateRoute><RoommateDetails></RoommateDetails></PrivateRoute>
+                    fetch(
+                        `https://roommate-finder-server-five.vercel.app/roommates/${params.id}`,
+                    ),
+                element: (
+                    <PrivateRoute>
+                        <RoommateDetails></RoommateDetails>
+                    </PrivateRoute>
+                ),
             },
             {
                 path: 'updateRoommate/:id',
                 loader: ({ params }) =>
-                    fetch(`http://localhost:3000/roommates/${params.id}`),
-                element: <PrivateRoute><UpdateRoommate/></PrivateRoute>,
+                    fetch(
+                        `https://roommate-finder-server-five.vercel.app/roommates/${params.id}`,
+                    ),
+                element: (
+                    <PrivateRoute>
+                        <UpdateRoommate />
+                    </PrivateRoute>
+                ),
             },
             {
                 path: 'browseListing',
-                loader:()=>fetch('http://localhost:3000/allRoommates'),
-                Component:BrowseListing
+                loader: () =>
+                    fetch(
+                        'https://roommate-finder-server-five.vercel.app/allRoommates',
+                    ),
+                Component: BrowseListing,
             },
             {
                 path: 'myListing',
-                loader:({params})=>fetch(`http://localhost:3000/userEmail/${params.email}`),
-                element:<PrivateRoute><MyListing></MyListing></PrivateRoute>
+                loader: ({ params }) =>
+                    fetch(
+                        `https://roommate-finder-server-five.vercel.app/userEmail/${params.email}`,
+                    ),
+                element: (
+                    <PrivateRoute>
+                        <MyListing></MyListing>
+                    </PrivateRoute>
+                ),
             },
             {
                 path: 'signIn',
@@ -67,7 +103,6 @@ const router = createBrowserRouter([
                 path: 'signUp',
                 Component: SignUp,
             },
-            
         ],
     },
 ]);

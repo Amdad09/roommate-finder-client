@@ -4,7 +4,7 @@ import Swal from 'sweetalert2';
 import { AuthContext } from './contexts/AuthContext';
 
 const UpdateRoommate = () => {
-    const {user} = use(AuthContext);
+    const { user } = use(AuthContext);
     const roommate = useLoaderData();
     const {
         _id,
@@ -18,7 +18,7 @@ const UpdateRoommate = () => {
         availability,
     } = roommate;
 
-    const handleRoommateUpdate = e => {
+    const handleRoommateUpdate = (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
@@ -34,17 +34,20 @@ const UpdateRoommate = () => {
             confirmButtonText: 'Yes, update it!',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/roommates/${_id}`, {
-                    method: 'PUT',
-                    headers: {
-                        'content-type':'application/json'
+                fetch(
+                    `https://roommate-finder-server-five.vercel.app/roommates/${_id}`,
+                    {
+                        method: 'PUT',
+                        headers: {
+                            'content-type': 'application/json',
+                        },
+                        body: JSON.stringify(newRoommate),
                     },
-                    body:JSON.stringify(newRoommate)
-                })
-                    .then(res => res.json())
-                    .then(data => {
+                )
+                    .then((res) => res.json())
+                    .then((data) => {
                         console.log(data);
-                })
+                    });
                 Swal.fire({
                     title: 'Updated!',
                     text: 'Your file has been updated.',
@@ -52,8 +55,7 @@ const UpdateRoommate = () => {
                 });
             }
         });
-
-    }
+    };
 
     return (
         <div className="py-4 lg:py-12 px-4 lg:px-6 bg-white dark:bg-gray-900">
@@ -201,7 +203,9 @@ const UpdateRoommate = () => {
                                 name="userName"
                                 className="input w-full"
                                 readOnly
-                                defaultValue={user?.displayName || 'user@gmail.com'}
+                                defaultValue={
+                                    user?.displayName || 'user@gmail.com'
+                                }
                             />
                         </fieldset>
                     </div>

@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
+import { AuthContext } from './contexts/AuthContext';
 
 const RoommateCard = ({ roommate }) => {
+    const { loading } = use(AuthContext);
     const { _id, title, location, rent, roomType, description } = roommate;
+
+    if (loading) {
+        return (
+            <div
+                className="flex min-h-screen justify-center items-center dark:bg-gray-900 bg-white dark:text-white
+            ">
+                <span className="loading loading-dots loading-xl "></span>
+            </div>
+        );
+    }
     
     return (
         <div className="flex flex-col p-6 mx-auto w-full text-gray-900 bg-white border border-gray-100 rounded-lg shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">

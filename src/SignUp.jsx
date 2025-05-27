@@ -49,7 +49,7 @@ const SignUp = () => {
                 title: 'Invalid Password',
                 text: 'Password must contain at least one lowercase letter (a-z).',
             });
-              
+
             return;
         }
         if (/[A-Z]/.test(password) === false) {
@@ -58,7 +58,7 @@ const SignUp = () => {
                 title: 'Invalid Password',
                 text: 'Password must contain at least one uppercase letter (A-Z).',
             });
-              
+
             return;
         }
         if (/[0-9]/.test(password) === false) {
@@ -67,7 +67,7 @@ const SignUp = () => {
                 title: 'Invalid Password',
                 text: 'Password must contain at least one number (0-9).',
             });
-              
+
             return;
         }
         if (password.length < 6) {
@@ -102,19 +102,19 @@ const SignUp = () => {
                 // update profile
                 const profile = {
                     displayName: name,
-                    photoURL : photo
-                }
-                
+                    photoURL: photo,
+                };
+
                 updateUser(profile)
                     .then(() => {
-                    console.log('profile updated')
+                        console.log('profile updated');
                     })
-                .catch(error=>console.log(error))
+                    .catch((error) => console.log(error));
 
                 // console.log(result);
 
                 // save profile info in the db
-                fetch('http://localhost:3000/users', {
+                fetch('https://roommate-finder-server-five.vercel.app/users', {
                     method: 'POST',
                     headers: {
                         'content-type': 'application/json',
@@ -129,7 +129,7 @@ const SignUp = () => {
                                 title: 'Registration Complete',
                                 text: 'Your account has been created successfully!',
                             });
-                              
+
                             setSuccess(true);
                             // form.reset();
                             navigate(location?.state || '/');

@@ -1,7 +1,7 @@
-import { use, useEffect, useState } from "react";
-import { AuthContext } from "./contexts/AuthContext";
-import MyList from "./MyList";
-import { Link } from "react-router";
+import { use, useEffect, useState } from 'react';
+import { AuthContext } from './contexts/AuthContext';
+import MyList from './MyList';
+import { Link } from 'react-router';
 
 const MyListing = () => {
     const { user } = use(AuthContext);
@@ -11,16 +11,19 @@ const MyListing = () => {
 
     useEffect(() => {
         if (user) {
-            fetch(`http://localhost:3000/userEmail/${user.email}`, {
-                method: 'GET',
-            })
+            fetch(
+                `https://roommate-finder-server-five.vercel.app/userEmail/${user.email}`,
+                {
+                    method: 'GET',
+                },
+            )
                 .then((res) => res.json())
                 .then((data) => {
                     setRoommates(data);
                 });
         }
-    },[user])
-    
+    }, [user]);
+
     return (
         <div className="overflow-x-auto bg-white pt-4 lg:pt-12 px-4 lg:px-6 dark:bg-gray-900 pb-4 lg:pb-40 text-gray-900 dark:text-white">
             {roommates.length > 0 ? (

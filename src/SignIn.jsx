@@ -96,7 +96,7 @@ const SignIn = () => {
                         <div>
                             <a className="link link-hover">Forgot password?</a>
                         </div>
-                        <p>
+                        <p className=''>
                             New to oxYgen?{' '}
                             <Link
                                 className="text-blue-600 underline"
