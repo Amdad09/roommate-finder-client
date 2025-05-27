@@ -34,17 +34,17 @@ const AddRoomMate = () => {
     }
 
     return (
-        <div className="py-4 lg:py-12 px-4 lg:px-6 bg-white dark:bg-gray-900">
-            <div className="mx-auto text-center mb-12 w-2/3">
+        <div className="py-8 lg:py-16 bg-white dark:bg-gray-900">
+            <div className="mx-auto text-center mb-12 w-full p-2 md:w-2/3">
                 <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
                     Need a Roommate? Let's Get You Listed!
                 </h3>
-                <p className="text-gray-500 sm:text-xl dark:text-gray-400">
+                <p className="text-gray-500 sm:text-xl dark:text-gray-400 mt-8">
                     Add your details and publish your post in seconds. Finding a
                     roommate has never been this easy!
                 </p>
             </div>
-            <div>
+            <div className="px-4 lg:px-6">
                 <form onSubmit={handleRoommateAdd}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {/* Title */}
@@ -175,7 +175,7 @@ const AddRoomMate = () => {
                                 name="userName"
                                 className="input w-full"
                                 readOnly
-                                defaultValue="Hasan Mahmud"
+                                defaultValue={user?.displayName}
                             />
                         </fieldset>
                     </div>

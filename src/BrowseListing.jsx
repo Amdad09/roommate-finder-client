@@ -14,8 +14,8 @@ const BrowseListing = () => {
                     <tr className="border-b-gray-600">
                         <th>Item</th>
                         <th className="">Title</th>
-                        <th>Description</th>
                         <th>Location</th>
+                        <th>Room Type</th>
                         <th>Rent</th>
                         <th></th>
                     </tr>

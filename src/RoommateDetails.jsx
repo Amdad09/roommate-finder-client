@@ -118,7 +118,7 @@ const RoommateDetails = () => {
                     <div>
                         <button
                             onClick={handleLike}
-                            className="px-4 py-2 rounded-md text-white font-semibold transition duration-300 bg-pink-600 hover:bg-pink-700">
+                            className="px-2 md:px-4 py-2 rounded-md text-white cursor-pointer font-semibold transition duration-300 bg-pink-600 hover:bg-pink-700">
                             💖 Like ({likes})
                         </button>
                         {likes > 0 && (
@@ -131,7 +131,7 @@ const RoommateDetails = () => {
                         )}
                     </div>
 
-                    <button className="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md transition duration-300">
+                    <button className="bg-violet-600 hover:bg-violet-700 text-white px-2 md:px-6 py-2 rounded-md transition duration-300">
                         <Link to="/browseListing">Back to Listing</Link>
                     </button>
                 </div>
