@@ -1,9 +1,13 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { AuthContext } from './contexts/AuthContext';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const SignIn = () => {
-    const { signInUser ,googleSignIn } = use(AuthContext);
+    const { signInUser, googleSignIn, user } = use(AuthContext);
+    const [success, setSuccess] = useState(false);
+    // console.log(user.displayName);
+    // const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -15,30 +19,64 @@ const SignIn = () => {
         const password = e.target.password.value;
         console.log(email, password);
 
+        // reset
+        setSuccess(false);
+        // setErrorMessage('');
+
         signInUser(email, password)
-            .then(result => {
+            .then((result) => {
                 console.log(result.user);
+                setSuccess(true);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Welcome!',
+                    text: `Hi ${user?.displayName}, you are logged in.`,
+                });
+                  
+                  
                 navigate(location?.state || '/');
             })
-            .catch(error => {
+            .catch((error) => {
                 console.log(error);
-        })
+                // setErrorMessage(error.message);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed',
+                    text: error.message,
+                });
+                  
+            });
     };
 
     const handleGoogleLogin = () => {
         googleSignIn()
             .then(() => {
                 console.log('Sign in Successfully');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Welcome!',
+                    text: 'You have successfully logged in with Google.',
+                    showConfirmButton: false,
+                    timer: 2000,
+                });
+                  
                 navigate(location?.state || '/');
             })
-            .catch(error => {
+            .catch((error) => {
                 console.log(error);
-        })
-    }
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: error.message,
+                });
+            });
+    };
     return (
-        <div className="flex mt-24 justify-center items-center">
-            <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                <h1 className="text-5xl font-bold text-center">Login now!</h1>
+        <div className="flex py-12 lg:py-24 justify-center items-center text-gray-900 bg-white dark:bg-gray-900 dark:text-white">
+            <div className="card bg-gray-50 dark:bg-gray-800 w-full max-w-sm shrink-0 shadow-2xl">
+                <h1 className="text-5xl font-bold text-center mt-5">
+                    Sign In now!
+                </h1>
                 <div className="card-body">
                     <form onSubmit={handleSignIn} className="fieldset">
                         <label className="label">Email</label>
@@ -58,9 +96,21 @@ const SignIn = () => {
                         <div>
                             <a className="link link-hover">Forgot password?</a>
                         </div>
-                        <button className="btn btn-neutral mt-4">Login</button>
+                        <p>
+                            New to oxYgen?{' '}
+                            <Link
+                                className="text-blue-600 underline"
+                                to="/signUp">
+                                Sign Up now
+                            </Link>
+                        </p>
+                        <button className="bg-violet-600 hover:bg-violet-700 px-6 py-3 rounded-md font-semibold text-white transition w-full mt-6">
+                            Sign In
+                        </button>
                     </form>
-                    <button onClick={handleGoogleLogin} className="btn bg-white text-black border-[#e5e5e5]">
+                    <button
+                        onClick={handleGoogleLogin}
+                        className="btn bg-white text-black border-[#e5e5e5]">
                         <svg
                             aria-label="Google logo"
                             width="16"
@@ -86,6 +136,14 @@ const SignIn = () => {
                         Login with Google
                     </button>
                 </div>
+
+                {success && (
+                    <p className="text-green-600 text-center">User logged in successfully!</p>
+                )}
+
+                {/* {errorMessage && (
+                    <p className="text-red-600 text-center">{errorMessage}</p>
+                )} */}
             </div>
         </div>
     );

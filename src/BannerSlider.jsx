@@ -66,7 +66,7 @@ const SliderWithArrows = () => {
                             alt={slide.title}
                             className="w-full h-[400px] object-cover rounded-lg"
                         />
-                        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center">
+                        <div className="absolute inset-0 bg-black/40 flex flex-col items-center text-center justify-center px-3">
                             <h2 className="text-white text-3xl md:text-5xl font-bold">
                                 {slide.title}
                             </h2>
