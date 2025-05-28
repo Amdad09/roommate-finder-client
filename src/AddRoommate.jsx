@@ -39,7 +39,7 @@ const AddRoomMate = () => {
                 <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
                     Need a Roommate? Let's Get You Listed!
                 </h3>
-                <p className="text-gray-500 sm:text-xl dark:text-gray-400 mt-8">
+                <p className="text-gray-500 sm:text-xl dark:text-gray-400 mt-3">
                     Add your details and publish your post in seconds. Finding a
                     roommate has never been this easy!
                 </p>
@@ -129,7 +129,7 @@ const AddRoomMate = () => {
                                 Contact Info
                             </label>
                             <input
-                                type="text"
+                                type="number"
                                 name="contact"
                                 className="input w-full"
                                 placeholder="Phone or social link"

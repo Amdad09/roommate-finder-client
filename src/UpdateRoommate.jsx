@@ -155,7 +155,7 @@ const UpdateRoommate = () => {
                                 Contact Info
                             </label>
                             <input
-                                type="text"
+                                type="number"
                                 name="contact"
                                 defaultValue={contact}
                                 className="input w-full"

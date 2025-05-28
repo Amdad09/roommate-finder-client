@@ -4,7 +4,7 @@ import logo from '../src/assets/RM logo.png';
 
 const Footer = () => {
     return (
-        <footer className="bg-gray-50 dark:bg-gray-800">
+        <footer className="bg-gray-50 dark:bg-gray-800 pt-12 lg:pt-24">
             <div className="max-w-screen-xl p-4 py-6 mx-auto lg:py-16 md:p-8 lg:p-10">
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-5">
                     <div>

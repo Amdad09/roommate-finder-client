@@ -26,6 +26,15 @@ const MyListing = () => {
 
     return (
         <div className="overflow-x-auto bg-white pt-4 lg:pt-12 px-4 lg:px-6 dark:bg-gray-900 pb-4 lg:pb-40 text-gray-900 dark:text-white">
+            <div className="mx-auto text-center mb-12 w-full p-2 md:w-2/3">
+                <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
+                    My Saved Roommates!
+                </h3>
+                <p className="text-gray-500 sm:text-xl dark:text-gray-400 mt-3">
+                    Here is the list of roommates you’ve saved. You can review
+                    their details or remove them from your list anytime.
+                </p>
+            </div>
             {roommates.length > 0 ? (
                 <table className="table">
                     {/* head */}

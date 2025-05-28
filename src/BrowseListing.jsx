@@ -19,6 +19,17 @@ const BrowseListing = () => {
     }
     return (
         <div className="overflow-x-auto bg-white py-4 lg:py-12 px-4 lg:px-6  dark:bg-gray-900 text-gray-900 dark:text-white">
+            <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
+                    Available Roommates
+                </h2>
+                <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+                    Browse through the list of available roommates including
+                    room types, locations, and rent details. Find someone who
+                    matches your lifestyle!
+                </p>
+            </div>
+
             <table className="table">
                 {/* head */}
                 <thead className="text-gray-900 dark:text-white ">
@@ -32,11 +43,13 @@ const BrowseListing = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {
-                        roommates.map((roommate,index)=><RoommateData key={index} roommate={roommate} index={index}></RoommateData>)
-                    }
+                    {roommates.map((roommate, index) => (
+                        <RoommateData
+                            key={index}
+                            roommate={roommate}
+                            index={index}></RoommateData>
+                    ))}
                 </tbody>
-               
             </table>
         </div>
     );
