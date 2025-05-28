@@ -39,7 +39,7 @@ const Home = () => {
                         {roommates.map((roommate) => (
                             <RoommateCard
                                 key={roommate._id}
-                                roommates={roommates}></RoommateCard>
+                                roommate={roommate}></RoommateCard>
                         ))}
                     </div>
                 )}
