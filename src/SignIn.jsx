@@ -6,7 +6,7 @@ import { FaEye } from 'react-icons/fa';
 import { FaEyeSlash } from 'react-icons/fa';
 
 const SignIn = () => {
-    const { signInUser, googleSignIn, user } = use(AuthContext);
+    const { signInUser, googleSignIn } = use(AuthContext);
     const [success, setSuccess] = useState(false);
     const [isShow, setIsShow] = useState(false);
     // console.log(user.displayName);
@@ -33,7 +33,7 @@ const SignIn = () => {
                 Swal.fire({
                     icon: 'success',
                     title: 'Welcome!',
-                    text: `Hi ${user?.displayName}, you are logged in.`,
+                    text: `You are logged in with google.`,
                 });
 
                 navigate(location?.state || '/');

@@ -29,6 +29,7 @@ const AddRoomMate = () => {
                         showConfirmButton: false,
                         timer: 1500,
                     });
+                    form.reset();
                 }
             });
     };
