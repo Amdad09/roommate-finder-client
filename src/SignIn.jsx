@@ -2,10 +2,13 @@ import React, { use, useState } from 'react';
 import { AuthContext } from './contexts/AuthContext';
 import { Link, useLocation, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import { FaEye } from 'react-icons/fa';
+import { FaEyeSlash } from 'react-icons/fa';
 
 const SignIn = () => {
     const { signInUser, googleSignIn, user } = use(AuthContext);
     const [success, setSuccess] = useState(false);
+    const [isShow, setIsShow] = useState(false);
     // console.log(user.displayName);
     // const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
@@ -32,8 +35,7 @@ const SignIn = () => {
                     title: 'Welcome!',
                     text: `Hi ${user?.displayName}, you are logged in.`,
                 });
-                  
-                  
+
                 navigate(location?.state || '/');
             })
             .catch((error) => {
@@ -44,7 +46,6 @@ const SignIn = () => {
                     title: 'Login Failed',
                     text: error.message,
                 });
-                  
             });
     };
 
@@ -59,7 +60,7 @@ const SignIn = () => {
                     showConfirmButton: false,
                     timer: 2000,
                 });
-                  
+
                 navigate(location?.state || '/');
             })
             .catch((error) => {
@@ -87,16 +88,28 @@ const SignIn = () => {
                             placeholder="Email"
                         />
                         <label className="label">Password</label>
-                        <input
-                            type="password"
-                            name="password"
-                            className="input"
-                            placeholder="Password"
-                        />
+                        <div className="relative">
+                            <input
+                                type={isShow ? 'text' : 'password'}
+                                name="password"
+                                className="input"
+                                placeholder="Password"
+                                required
+                            />
+                            <button
+                                onClick={() => setIsShow(!isShow)}
+                                className="right-12 top-3 absolute z-30 cursor-pointer">
+                                {isShow ? (
+                                    <FaEyeSlash size={18} />
+                                ) : (
+                                    <FaEye size={18} />
+                                )}
+                            </button>
+                        </div>
                         <div>
                             <a className="link link-hover">Forgot password?</a>
                         </div>
-                        <p className=''>
+                        <p className="">
                             New to oxYgen?{' '}
                             <Link
                                 className="text-blue-600 underline"
@@ -138,7 +151,9 @@ const SignIn = () => {
                 </div>
 
                 {success && (
-                    <p className="text-green-600 text-center">User logged in successfully!</p>
+                    <p className="text-green-600 text-center">
+                        User logged in successfully!
+                    </p>
                 )}
 
                 {/* {errorMessage && (

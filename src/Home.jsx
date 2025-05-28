@@ -1,4 +1,4 @@
-import React, { use, useState } from 'react';
+import React, { use } from 'react';
 import { useLoaderData } from 'react-router';
 import RoommateCard from './RoommateCard';
 import BannerSlider from './BannerSlider';
@@ -7,9 +7,10 @@ import Faq from './Faq';
 import { AuthContext } from './contexts/AuthContext';
 
 const Home = () => {
-    const initialRoommate = useLoaderData();
+    const roommates = useLoaderData();
+    console.log(typeof roommates)
     const { loading } = use(AuthContext);
-    const [roommates, setRoommates] = useState(initialRoommate);
+    // const [roommates, setRoommates] = useState(initialRoommate);
 
     return (
         <div className="bg-gray-100 min-h-screen flex flex-col">
@@ -38,9 +39,7 @@ const Home = () => {
                         {roommates.map((roommate) => (
                             <RoommateCard
                                 key={roommate._id}
-                                roommate={roommate}
-                                roommates={roommates}
-                                setRoommates={setRoommates}></RoommateCard>
+                                roommates={roommates}></RoommateCard>
                         ))}
                     </div>
                 )}

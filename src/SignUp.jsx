@@ -190,7 +190,7 @@ const SignUp = () => {
                             />
                             <button
                                 onClick={() => setIsShow(!isShow)}
-                                className="right-12 top-3 absolute cursor-pointer">
+                                className="right-12 top-3 absolute z-30 cursor-pointer">
                                 {isShow ? (
                                     <FaEyeSlash size={18} />
                                 ) : (
